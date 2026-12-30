@@ -1,7 +1,7 @@
 {
   "versioneSpecifica": "FatturaPA 1.2.2+ (Agenzia delle Entrate / Sistema di Interscambio)",
   "aggiornamento": "2026-12",
-  "strumentoConsigliato": "https://chromewebstore.google.com/detail/nmjfjimonbpmjojjkgcpglakgdkggleh?hl=it",
+  "strumentoConsigliato": "https://chromewebstore.google.com/detail/visualizzatore-fattura-el/nmjfjimonbpmjojjkgcpglakgdkggleh?hl=it",
   "applicazioneWebLocale": "https://launchfastinco.com/notaradar/",
   "TipoDocumento": {
     "TD01": "Fattura",

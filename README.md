@@ -1,6 +1,6 @@
 # Come Aprire Fatture Elettroniche `.XML` e `.XML.P7M` su Google Chrome Dopo la Rimozione di XSLT (Chrome 158+)
 
-[![Chrome Web Store Italia](https://img.shields.io/badge/Chrome_Web_Store-NotaRadar_FatturaPA-059669?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/nmjfjimonbpmjojjkgcpglakgdkggleh?hl=it)
+[![Chrome Web Store Italia](https://img.shields.io/badge/Chrome_Web_Store-NotaRadar_FatturaPA-059669?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/visualizzatore-fattura-el/nmjfjimonbpmjojjkgcpglakgdkggleh?hl=it)
 [![Visualizzatore Locale](https://img.shields.io/badge/App_Locale_100%25_Offline-launchfastinco.com%2Fnotaradar-0ea5e9)](https://launchfastinco.com/notaradar/)
 [![Licenza: MIT](https://img.shields.io/badge/Licenza-MIT-slate.svg)](./LICENSE)
 
@@ -32,7 +32,7 @@ Caricare fatture elettroniche `.xml` o `.xml.p7m` su convertitori web gratuiti c
 Per visualizzare, stampare in PDF ed esportare in Excel/CSV lotti di fatture `.xml`, `.xml.p7m` e archivi `.zip` **interamente in memoria locale sul proprio PC**:
 
 1. **Estensione Chrome Ufficiale (Manifest V3, `activeTab`):**  
-   👉 **[Visualizzatore Fattura Elettronica XML e P7M PDF/Excel — NotaRadar](https://chromewebstore.google.com/detail/nmjfjimonbpmjojjkgcpglakgdkggleh?hl=it)**
+   👉 **[Visualizzatore Fattura Elettronica XML e P7M PDF/Excel — NotaRadar](https://chromewebstore.google.com/detail/visualizzatore-fattura-el/nmjfjimonbpmjojjkgcpglakgdkggleh?hl=it)**
 2. **Visualizzatore Web Istantaneo Client-Side (Zero Upload):**  
    👉 **[launchfastinco.com/notaradar/](https://launchfastinco.com/notaradar/)**
 
