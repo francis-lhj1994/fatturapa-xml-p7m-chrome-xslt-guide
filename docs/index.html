@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guida FatturaPA XML e P7M su Chrome 158+ (Senza XSLT) &amp; Tabella Codici Natura IVA N1–N7</title>
+  <meta name="description" content="Riferimento open-source FatturaPA 1.2.2+ per aprire file .xml e .xml.p7m su Google Chrome 158+ dopo la rimozione di XSLT (libxslt), con tabella filtrabile dei 21 codici Natura IVA (N1–N7, Forfettario N2.2) e TipoDocumento TD01–TD28." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://francis-lhj1994.github.io/fatturapa-xml-p7m-chrome-xslt-guide/" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #060b16; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 40px 20px 64px; }
+    .pill { display: inline-block; background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.4); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; }
+    h1 { font-size: 33px; line-height: 1.2; margin: 14px 0 12px; }
+    h2 { font-size: 22px; margin: 34px 0 12px; color: #34d399; }
+    p, li { color: #cbd5e1; }
+    a { color: #38bdf8; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 5px; color: #e2e8f0; font-size: 13px; }
+    .cta-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 9px; font-size: 14px; }
+    .btn-primary { background: #059669; color: #fff; border: 1px solid #10b981; }
+    .btn-sec { background: #1e293b; color: #f1f5f9; border: 1px solid #334155; }
+    .filter-input { width: 100%; background: #030718; color: #f8fafc; border: 1px solid #10b981; border-radius: 9px; padding: 12px 14px; font-size: 15px; margin-bottom: 14px; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid #1e293b; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; background: #0f172a; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #1e293b; }
+    th { background: #030718; color: #34d399; text-transform: uppercase; font-size: 11.5px; }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; }
+    .card strong { display: block; margin-bottom: 5px; color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="pill">Specifiche FatturaPA 1.2.2+ (SdI) • Migrazione Rimozione XSLT Chrome 158+ • Licenza MIT</span>
+    <h1>Aprire Fatture Elettroniche <code>.XML</code> e <code>.XML.P7M</code> su Chrome Senza XSLT + Tabella Codici SdI</h1>
+    <p>
+      Con la rimozione definitiva di <code>libxslt</code> (<code>&lt;?xml-stylesheet?&gt;</code>) a partire da <strong>Google Chrome 158+</strong>, i vecchi fogli
+      <code>FoglioStileAssoSoftware.xsl</code> e <code>fatturapa_v1.2.xsl</code> mostrano solo albero XML grezzo, mentre le buste firmate CAdES
+      <code>.xml.p7m</code> (incluse le buste multi-blocco ASN.1 BER da 1.000 byte di Aruba Sign e InfoCert Dike) richiedono decodifica binaria locale.
+    </p>
+
+    <div class="cta-bar">
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/visualizzatore-fattura-el/nmjfjimonbpmjojjkgcpglakgdkggleh?hl=it">Installa NotaRadar su Chrome (100% Offline • PDF &amp; Excel) →</a>
+      <a class="btn btn-sec" href="https://launchfastinco.com/notaradar/">Anteprima Web Client-Side (Zero Upload)</a>
+      <a class="btn btn-sec" href="https://github.com/francis-lhj1994/fatturapa-xml-p7m-chrome-xslt-guide">Dataset JSON su GitHub</a>
+    </div>
+
+    <input id="q" class="filter-input" type="search" placeholder="Cerca codice FatturaPA (es. N2.2, Forfettario, N6.3, Reverse Charge, TD01, TD06, TD16, Bollo)..." aria-label="Filtra codici FatturaPA" />
+
+    <div class="tbl-wrap">
+      <table id="sdiTbl">
+        <thead>
+          <tr><th>Codice SdI</th><th>Categoria</th><th>Descrizione Ufficiale &amp; Regola Contabile / Bollo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>N1</code></td><td>Natura IVA</td><td>Escluse ex art. 15 DPR 633/72 (anticipazioni documentate in nome e per conto, riaddebito esente)</td></tr>
+          <tr><td><code>N2.1</code></td><td>Natura IVA</td><td>Non soggette ad IVA ex artt. da 7 a 7-septies DPR 633/72 (servizi extra-UE) • Bollo 2,00 € &gt; 77,47 €</td></tr>
+          <tr><td><code>N2.2</code></td><td>Natura IVA</td><td><strong>Non soggette — altri casi (Regime Forfettario L. 190/2014 RF19)</strong> • Bollo Virtuale 2,00 € obbligatorio &gt; 77,47 €</td></tr>
+          <tr><td><code>N3.1</code> / <code>N3.2</code></td><td>Natura IVA</td><td>Non imponibili — esportazioni dirette (N3.1) e cessioni intracomunitarie di beni art. 41 D.L. 331/93 (N3.2)</td></tr>
+          <tr><td><code>N3.3</code> – <code>N3.6</code></td><td>Natura IVA</td><td>Cessioni San Marino (N3.3), assimilate (N3.4), dichiarazioni d'intento esportatori abituali (N3.5), altre (N3.6)</td></tr>
+          <tr><td><code>N4</code></td><td>Natura IVA</td><td>Esenti ex art. 10 DPR 633/72 (prestazioni sanitarie, assicurative, finanziarie) • Bollo 2,00 € &gt; 77,47 €</td></tr>
+          <tr><td><code>N5</code></td><td>Natura IVA</td><td>Regime del margine / IVA non esposta in fattura (beni usati D.L. 41/95, agenzie viaggi art. 74-ter)</td></tr>
+          <tr><td><code>N6.1</code> – <code>N6.9</code></td><td>Natura IVA</td><td>Inversione contabile (Reverse Charge interno: subappalto edile N6.3, impianti/pulizie N6.7, elettronica N6.6, energia N6.8)</td></tr>
+          <tr><td><code>N7</code></td><td>Natura IVA</td><td>IVA assolta in altro Stato UE (regime OSS / IOSS vendite a distanza intra-UE)</td></tr>
+          <tr><td><code>TD01</code> / <code>TD24</code></td><td>TipoDocumento</td><td>Fattura ordinaria (TD01) e Fattura differita con riferimento DDT ex art. 21 c.4 lett. a (TD24)</td></tr>
+          <tr><td><code>TD04</code> / <code>TD05</code></td><td>TipoDocumento</td><td>Nota di Credito (TD04) e Nota di Debito (TD05)</td></tr>
+          <tr><td><code>TD06</code></td><td>TipoDocumento</td><td>Parcella professionale (con Cassa Previdenziale TC01–TC22, Ritenuta RT01/RT02 e calcolo Netto a Pagare)</td></tr>
+          <tr><td><code>TD16</code> – <code>TD19</code></td><td>TipoDocumento</td><td>Integrazione Reverse Charge interno (TD16), acquisto servizi estero (TD17), beni intra-UE (TD18), art. 17 c.2 (TD19)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Guide Pratiche e Strumenti Locali (100% GDPR Offline)</h2>
+    <div class="links-grid">
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/notaradar/aprire-fatture-xml-senza-xslt">Aprire Fatture XML Senza XSLT →</a></strong>
+        <span>Sostituisci i vecchi file <code>.xsl</code> AssoSoftware e Ministeriali rimossi in Chrome 158+.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/notaradar/codici-natura-iva-fatturapa">Tabella Completa 21 Codici Natura IVA →</a></strong>
+        <span>Guida Forfettario <code>N2.2</code>, Bollo Virtuale 2,00 €, Reverse Charge <code>N6</code> ed export Excel.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/notaradar/chrome-non-apre-fatture-xml-xslt">Fix Errore XSLT Chrome 158+ →</a></strong>
+        <span>Perché Chrome mostra codice XML grezzo sulle fatture elettroniche e come risolvere in 1 clic.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/notaradar/aprire-file-p7m-fattura-elettronica">Aprire File .XML.P7M Firmati CAdES →</a></strong>
+        <span>Decodifica buste P7M multi-blocco Aruba Sign / InfoCert Dike + verifica firmatario X.509.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/notaradar/convertire-fatture-xml-in-excel">Convertire XML, P7M e ZIP in Excel →</a></strong>
+        <span>Esporta fino a 500 fatture passive/attive da archivi <code>.ZIP</code> PEC in CSV UTF-8 contabile.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://chromewebstore.google.com/detail/visualizzatore-fattura-el/nmjfjimonbpmjojjkgcpglakgdkggleh?hl=it">NotaRadar sul Chrome Web Store →</a></strong>
+        <span>Estensione gratuita Manifest V3 con permesso minimo <code>activeTab</code> e zero upload su server.</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById("q").addEventListener("input", function (e) {
+      var term = (e.target.value || "").toLowerCase();
+      var rows = document.querySelectorAll("#sdiTbl tbody tr");
+      for (var i = 0; i < rows.length; i++) {
+        rows[i].style.display = rows[i].textContent.toLowerCase().indexOf(term) !== -1 ? "" : "none";
+      }
+    });
+  </script>
+</body>
+</html>
