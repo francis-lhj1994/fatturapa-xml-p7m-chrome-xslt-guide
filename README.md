@@ -85,6 +85,8 @@ Nella cartella [`esempi-fatturapa/IT01234567890_FPR12_esempio.xml`](./esempi-fat
 
 ## Guide Tecniche di Approfondimento
 
+- **[Aprire Fatture Elettroniche XML Senza XSLT o Foglio di Stile `.XSL` su Chrome](https://launchfastinco.com/notaradar/aprire-fatture-xml-senza-xslt)**
+- **[Tabella Completa dei 21 Codici Natura IVA FatturaPA (`N1–N7`, Forfettario `N2.2` & Bollo Virtuale)](https://launchfastinco.com/notaradar/codici-natura-iva-fatturapa)**
 - **[Chrome Non Apre Più le Fatture XML (Rimozione XSLT Chrome 158+): Guida Completa](https://launchfastinco.com/notaradar/chrome-non-apre-fatture-xml-xslt)**
 - **[Come Aprire File `.XML.P7M` Firmati CAdES Senza Software Esterni](https://launchfastinco.com/notaradar/aprire-file-p7m-fattura-elettronica)**
 - **[Convertire Lotti di Fatture Elettroniche XML e ZIP in Excel / CSV](https://launchfastinco.com/notaradar/convertire-fatture-xml-in-excel)**
